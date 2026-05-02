@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asistente municipal — Gternik</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-backdrop" aria-hidden="true">
+      <p class="page-hint">
+        Contenido de ejemplo del sitio. El asistente está en la esquina inferior derecha.
+      </p>
+    </main>
+
+    <div class="chat-widget" id="chat-widget" role="dialog" aria-label="Asistente virtual municipal">
+      <header class="chat-header">
+        <div class="chat-header-text">
+          <span class="chat-title">Asistente municipal</span>
+          <span class="chat-subtitle">Consultas generales</span>
+        </div>
+        <button type="button" class="chat-toggle" id="chat-toggle" aria-expanded="true" aria-controls="chat-panel" title="Minimizar chat">
+          <span class="chat-toggle-icon" aria-hidden="true">−</span>
+        </button>
+      </header>
+
+      <div class="chat-panel" id="chat-panel">
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+          <div class="msg msg-bot welcome">
+            <p>Hola. Soy el asistente virtual. Escribí tu consulta y tocá Enviar.</p>
+          </div>
+        </div>
+
+        <form class="chat-form" id="chat-form" novalidate>
+          <label class="visually-hidden" for="chat-input">Mensaje</label>
+          <textarea
+            id="chat-input"
+            class="chat-input"
+            rows="2"
+            maxlength="2000"
+            placeholder="Escribí tu mensaje…"
+            autocomplete="off"
+          ></textarea>
+          <button type="submit" class="chat-send" id="chat-send">Enviar</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

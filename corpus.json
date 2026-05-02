@@ -1,0 +1,178 @@
+{
+  "name": "gternik-assistant",
+  "locale": "es",
+  "data": [
+    {
+      "intent": "salud.hospital",
+      "utterances": [
+        "donde esta el hospital",
+        "dónde está el hospital",
+        "ubicacion del hospital municipal",
+        "como llego al hospital",
+        "necesito ir al hospital",
+        "direccion del hospital",
+        "hospital mas cercano",
+        "donde queda la guardia",
+        "atencion en el hospital",
+        "mapa del hospital"
+      ],
+      "answers": [
+        {
+          "answer": "El Hospital Municipal está en Av. San Martín 1450. La Guardia funciona las 24 horas en planta baja.",
+          "opts": {
+            "schemaVersion": 1,
+            "responseType": "location",
+            "intent": "salud.hospital",
+            "payload": {
+              "title": "Hospital Municipal",
+              "summary": "Guardia 24 h en planta baja.",
+              "address": "Av. San Martín 1450",
+              "phone": "+54 11 4444-5555",
+              "hours": "Guardia: 24 h | Consultorios externos: Lun–Vie 8–18 h",
+              "mapUrl": "https://www.openstreetmap.org/?mlat=-34.6&mlon=-58.4",
+              "actions": [
+                { "type": "call", "label": "Llamar a Guardia", "phone": "+541144445555" },
+                { "type": "link", "label": "Cómo llegar", "url": "https://www.openstreetmap.org/" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "intent": "salud.dolor_abdominal",
+      "utterances": [
+        "me duele la panza",
+        "dolor de panza",
+        "me duele el estomago",
+        "dolor abdominal fuerte",
+        "tengo nauseas y dolor de barriga",
+        "me arde la boca del estomago",
+        "dolor abajo del ombligo",
+        "malestar en la panza hace horas",
+        "me duele la zona del abdomen",
+        "tengo colicos"
+      ],
+      "answers": [
+        {
+          "answer": "Si el dolor es intenso, con fiebre, sangre o vómitos persistentes, acudí a Guardia o llamá al 107. Si es leve, podés consultar en consultorios externos con turno.",
+          "opts": {
+            "schemaVersion": 1,
+            "responseType": "triage",
+            "intent": "salud.dolor_abdominal",
+            "payload": {
+              "severityHint": "conditional",
+              "disclaimers": [
+                "No sustituye valoración médica presencial.",
+                "Ante duda o empeoramiento, acudí a urgencias."
+              ],
+              "redFlags": [
+                "Dolor súbito e intenso",
+                "Fiebre alta o escalofríos",
+                "Sangrado rectal o vómito con sangre",
+                "Embarazo con dolor abdominal"
+              ],
+              "actions": [
+                { "type": "emergency", "label": "Emergencias 107", "phone": "107" },
+                { "type": "link", "label": "Turnos consultorios", "url": "https://example.com/turnos" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "intent": "tramites.licencia",
+      "utterances": [
+        "como saco la licencia de conducir",
+        "renovar licencia de conducir",
+        "tramite licencia de manejar",
+        "que llevo para la licencia",
+        "donde pago la licencia",
+        "licencia vencida que hago",
+        "sacar licencia por primera vez",
+        "requisitos licencia clase B",
+        "turno para licencia de conducir",
+        "cuanto sale la licencia"
+      ],
+      "answers": [
+        {
+          "answer": "La licencia de conducir se gestiona en la Oficina de Tránsito con turno previo. Llevá DNI, certificado médico oficial y, si renovás, la licencia anterior.",
+          "opts": {
+            "schemaVersion": 1,
+            "responseType": "procedure",
+            "intent": "tramites.licencia",
+            "payload": {
+              "office": "Oficina de Tránsito Municipal",
+              "steps": [
+                "Sacar turno web o presencial.",
+                "Certificado médico en centro homologado.",
+                "Presentarse con DNI y documentación del vehículo si aplica."
+              ],
+              "documents": ["DNI", "Certificado médico vigente", "Licencia anterior (renovación)"],
+              "feesNote": "Aranceles según normativa vigente; consultá valores actualizados en la oficina o web oficial.",
+              "actions": [
+                { "type": "link", "label": "Sacar turno", "url": "https://example.com/turnos-licencia" },
+                { "type": "link", "label": "Requisitos detallados (PDF)", "url": "https://example.com/docs/licencia.pdf" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "intent": "tramites.turno",
+      "utterances": [
+        "necesito un turno",
+        "como saco turno",
+        "reservar turno municipal",
+        "turno para trámite",
+        "quiero pedir hora",
+        "agendar visita",
+        "turno online",
+        "no consigo turno"
+      ],
+      "answers": [
+        {
+          "answer": "Podés solicitar turno por la web municipal con tu DNI o acercarte a mesa de entradas en horario de atención.",
+          "opts": {
+            "schemaVersion": 1,
+            "responseType": "procedure",
+            "intent": "tramites.turno",
+            "payload": {
+              "channels": ["Web", "Presencial"],
+              "hours": "Lun–Vie 8–14 h",
+              "actions": [
+                { "type": "link", "label": "Turnos web", "url": "https://example.com/turnos" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "intent": "smalltalk.gracias",
+      "utterances": [
+        "gracias",
+        "muchas gracias",
+        "te agradezco",
+        "genial gracias",
+        "listo gracias",
+        "perfecto gracias"
+      ],
+      "answers": [
+        {
+          "answer": "De nada. Si necesitás otra cosa, escribime.",
+          "opts": {
+            "schemaVersion": 1,
+            "responseType": "closing",
+            "intent": "smalltalk.gracias",
+            "payload": {
+              "sessionHint": "ok_to_close"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

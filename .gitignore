@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Variables y secretos (nunca subir)
+.env
+.env.*
+
+# Logs y runtime
+*.log
+npm-debug.log*
+
+# SO / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Modelos exportados NLP (si los agregás después)
+*.nlp
+model.nlp
