@@ -3,21 +3,215 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Asistente municipal — Gternik</title>
+    <title>Gternik — Plataforma para tu negocio</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body>
-    <main class="page-backdrop" aria-hidden="true">
-      <p class="page-hint">
-        Contenido de ejemplo del sitio. El asistente está en la esquina inferior derecha.
-      </p>
+  <body class="landing-body">
+    <div class="landing-bg" aria-hidden="true"></div>
+
+    <header class="topnav">
+      <div class="container topnav-inner">
+        <a class="brand" href="/" aria-label="Inicio">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Gternik</span>
+        </a>
+
+        <nav class="navlinks" aria-label="Principal">
+          <a href="#producto">Producto</a>
+          <a href="#soluciones">Soluciones</a>
+          <a href="#precios">Precios</a>
+          <a href="#recursos">Recursos</a>
+          <a href="#empresa">Empresa</a>
+        </nav>
+
+        <div class="navactions">
+          <a class="link-quiet" href="/admin.html">Admin</a>
+          <a class="link-quiet" href="/dashboard.html">Dashboard</a>
+          <a class="link-quiet" href="#contacto">Iniciar sesión</a>
+          <a class="btn btn-primary" href="#contacto">Solicitar demo</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="pill">Plataforma todo en uno</div>
+            <h1 class="hero-title">La forma inteligente de gestionar tu negocio</h1>
+            <p class="hero-subtitle">
+              Una plataforma completa para automatizar procesos, colaborar en equipo y tomar mejores decisiones.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#contacto">Solicitar demo</a>
+              <a class="btn btn-ghost" href="/dashboard.html">
+                <span class="play" aria-hidden="true"></span>
+                Ver cómo funciona
+              </a>
+            </div>
+            <p class="fineprint" id="contacto">
+              Tip: podés probar el asistente en vivo con <code>?tenantKey=default</code>.
+            </p>
+          </div>
+
+          <div class="hero-visual" aria-label="Vista previa del producto">
+            <div class="browser">
+              <div class="browser-chrome">
+                <div class="dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="url">app.gternik.local</div>
+              </div>
+
+              <div class="browser-body">
+                <aside class="dash-sidebar" aria-label="Menú">
+                  <div class="sb-item is-active" title="Inicio"></div>
+                  <div class="sb-item" title="Analítica"></div>
+                  <div class="sb-item" title="Equipo"></div>
+                  <div class="sb-item" title="Calendario"></div>
+                  <div class="sb-item" title="Ajustes"></div>
+                </aside>
+
+                <div class="dash-main">
+                  <div class="kpi-row">
+                    <div class="kpi">
+                      <div class="kpi-title">Ventas</div>
+                      <div class="spark" aria-hidden="true"></div>
+                    </div>
+                    <div class="kpi">
+                      <div class="kpi-title">Nuevos clientes</div>
+                      <div class="spark spark-2" aria-hidden="true"></div>
+                    </div>
+                    <div class="kpi">
+                      <div class="kpi-title">Tareas</div>
+                      <div class="donut" aria-hidden="true">
+                        <svg viewBox="0 0 36 36" width="54" height="54" role="img" aria-label="Progreso 85%">
+                          <path
+                            d="M18 2.0845
+                              a 15.9155 15.9155 0 0 1 0 31.831
+                              a 15.9155 15.9155 0 0 1 0 -31.831"
+                            fill="none"
+                            stroke="#e5e7eb"
+                            stroke-width="4"
+                          />
+                          <path
+                            d="M18 2.0845
+                              a 15.9155 15.9155 0 0 1 0 31.831
+                              a 15.9155 15.9155 0 0 1 0 -31.831"
+                            fill="none"
+                            stroke="#2563eb"
+                            stroke-width="4"
+                            stroke-dasharray="85, 100"
+                            stroke-linecap="round"
+                          />
+                        </svg>
+                        <div class="donut-label">85%</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="chart-card">
+                    <div class="chart-head">
+                      <div class="chart-title">Resumen de actividad</div>
+                      <div class="chart-pill">Últimos 30 días</div>
+                    </div>
+                    <svg class="wave" viewBox="0 0 900 220" role="img" aria-label="Gráfico ilustrativo">
+                      <defs>
+                        <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+                          <stop offset="0%" stop-color="#2563eb" stop-opacity="0.35" />
+                          <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M0,150 C120,40 240,220 360,120 C520,0 640,200 780,110 C840,70 880,120 900,90 L900,220 L0,220 Z"
+                        fill="url(#g)"
+                      />
+                      <path
+                        d="M0,150 C120,40 240,220 360,120 C520,0 640,200 780,110 C840,70 880,120 900,90"
+                        fill="none"
+                        stroke="#2563eb"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </div>
+
+                  <div class="list-card">
+                    <div class="list-row">
+                      <span class="dot dot-green"></span>
+                      <div class="list-text">
+                        <div class="list-title">Onboarding completado</div>
+                        <div class="list-sub">Hace 2 horas</div>
+                      </div>
+                    </div>
+                    <div class="list-row">
+                      <span class="dot dot-amber"></span>
+                      <div class="list-text">
+                        <div class="list-title">Nuevo lead desde el widget</div>
+                        <div class="list-sub">Hace 15 minutos</div>
+                      </div>
+                    </div>
+                    <div class="list-row">
+                      <span class="dot dot-blue"></span>
+                      <div class="list-text">
+                        <div class="list-title">Actualización publicada</div>
+                        <div class="list-sub">Ayer</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="producto">
+        <div class="container features-grid">
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3>Automatiza procesos</h3>
+            <p>Ahorrá tiempo con flujos claros, respuestas consistentes y menos fricción operativa.</p>
+          </article>
+          <article class="feature" id="soluciones">
+            <div class="feature-icon" aria-hidden="true">👥</div>
+            <h3>Colabora en equipo</h3>
+            <p>Centralizá conversaciones, leads y contexto para que ventas y soporte vayan a la par.</p>
+          </article>
+          <article class="feature" id="precios">
+            <div class="feature-icon" aria-hidden="true">📊</div>
+            <h3>Toma mejores decisiones</h3>
+            <p>Medí lo que importa: intents frecuentes, conversaciones y señales de “no entendido”.</p>
+          </article>
+          <article class="feature" id="recursos">
+            <div class="feature-icon" aria-hidden="true">🛡️</div>
+            <h3>Seguro y confiable</h3>
+            <p>Base preparada para multi-tenant, trazabilidad y controles de acceso (en evolución).</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="site-footer" id="empresa">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <span class="brand-mark sm" aria-hidden="true"></span>
+            <span>Gternik</span>
+          </div>
+          <div class="footer-links">
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/admin.html">Admin</a>
+            <a href="#contacto">Contacto</a>
+          </div>
+        </div>
+      </footer>
     </main>
 
-    <div class="chat-widget" id="chat-widget" role="dialog" aria-label="Asistente virtual municipal">
+    <div class="chat-widget" id="chat-widget" role="dialog" aria-label="Asistente">
       <header class="chat-header">
         <div class="chat-header-text">
-          <span class="chat-title">Asistente municipal</span>
-          <span class="chat-subtitle">Consultas generales</span>
+          <span class="chat-title">Asistente</span>
+          <span class="chat-subtitle">Consultas y automatización</span>
         </div>
         <button type="button" class="chat-toggle" id="chat-toggle" aria-expanded="true" aria-controls="chat-panel" title="Minimizar chat">
           <span class="chat-toggle-icon" aria-hidden="true">−</span>
@@ -25,9 +219,10 @@
       </header>
 
       <div class="chat-panel" id="chat-panel">
+        <input type="hidden" id="chat-tenant-key" value="default" />
         <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
           <div class="msg msg-bot welcome">
-            <p>Hola. Soy el asistente virtual. Escribí tu consulta y tocá Enviar.</p>
+            <p>Hola. Soy tu asistente. ¿En qué puedo ayudarte hoy?</p>
           </div>
         </div>
 
@@ -38,11 +233,24 @@
             class="chat-input"
             rows="2"
             maxlength="2000"
-            placeholder="Escribí tu mensaje…"
+            placeholder="¿En qué puedo ayudarte?"
             autocomplete="off"
           ></textarea>
           <button type="submit" class="chat-send" id="chat-send">Enviar</button>
         </form>
+
+        <section class="chat-form" aria-label="Dejar datos de contacto">
+          <label class="visually-hidden" for="lead-name">Nombre</label>
+          <input id="lead-name" class="chat-input" type="text" placeholder="Tu nombre (opcional)" maxlength="100" />
+          <label class="visually-hidden" for="lead-email">Email</label>
+          <input id="lead-email" class="chat-input" type="email" placeholder="Tu email (opcional)" maxlength="200" />
+          <label class="visually-hidden" for="lead-phone">Teléfono</label>
+          <input id="lead-phone" class="chat-input" type="text" placeholder="Tu teléfono (opcional)" maxlength="40" />
+          <label class="visually-hidden" for="lead-note">Nota</label>
+          <textarea id="lead-note" class="chat-input" rows="2" maxlength="500" placeholder="Contanos qué necesitás"></textarea>
+          <button type="button" class="chat-send" id="lead-send">Quiero que me contacten</button>
+          <div class="powered">Powered by IA</div>
+        </section>
       </div>
     </div>
 

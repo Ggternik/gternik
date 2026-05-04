@@ -15,7 +15,9 @@
     "@nlpjs/basic": "^5.0.0-alpha.5",
     "@nlpjs/lang-es": "^5.0.0-alpha.5",
     "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "nodemailer": "^8.0.7",
     "pg": "^8.20.0"
   }
 }

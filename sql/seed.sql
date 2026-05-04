@@ -1,5 +1,14 @@
 -- Datos de ejemplo (reemplazá con datos reales del municipio / cliente)
 
+INSERT INTO tenants (tenant_key, display_name, handoff_email, handoff_whatsapp_url, status)
+VALUES ('default', 'Tenant Default', NULL, NULL, 'active')
+ON CONFLICT (tenant_key) DO UPDATE SET
+  display_name = EXCLUDED.display_name,
+  handoff_email = EXCLUDED.handoff_email,
+  handoff_whatsapp_url = EXCLUDED.handoff_whatsapp_url,
+  status = EXCLUDED.status,
+  updated_at = NOW();
+
 INSERT INTO lugares_publicos (intent_slug, titulo, direccion, telefono, horario, mapa_url, resumen, acciones_json)
 VALUES (
   'salud.hospital',

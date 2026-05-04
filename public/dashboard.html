@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gternik Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      body { background: #f4f7fb; }
+      .dash-wrap { max-width: 1100px; margin: 2rem auto; background: #fff; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.08); padding: 1rem 1.25rem; }
+      .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+      @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+      .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 0.75rem; }
+      .card h3 { margin: 0 0 0.35rem; font-size: 0.95rem; color: #111827; }
+      .card .num { font-size: 1.6rem; font-weight: 700; color: #111827; }
+      .row { display: grid; grid-template-columns: 1fr 1fr 120px; gap: 0.75rem; align-items: end; }
+      @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
+      label { font-size: .9rem; color: #1f2937; display: block; margin-bottom: .25rem; }
+      input { width: 100%; border: 1px solid #d1d5db; border-radius: 8px; padding: .55rem .7rem; font: inherit; }
+      button { background: #2563eb; color: #fff; border: 0; border-radius: 8px; padding: .55rem .9rem; cursor: pointer; }
+      button.secondary { background: #4b5563; }
+      .toolbar { display: flex; gap: .5rem; margin: .75rem 0 1rem; flex-wrap: wrap; }
+      table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+      th, td { border-bottom: 1px solid #e5e7eb; padding: 0.45rem 0.35rem; vertical-align: top; font-size: 0.92rem; }
+      th { text-align: left; color: #374151; font-weight: 600; }
+      .muted { color: #6b7280; font-size: 0.9rem; }
+      .section { margin-top: 1.25rem; }
+      .pill { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.78rem; background: #eef2ff; color: #3730a3; }
+    </style>
+  </head>
+  <body>
+    <main class="dash-wrap">
+      <h1>Gternik Dashboard</h1>
+      <p class="muted">Métricas básicas por tenant (Paso 4 MVP).</p>
+
+      <section class="row" aria-label="Acceso">
+        <div>
+          <label for="tenantKey">Tenant key</label>
+          <input id="tenantKey" type="text" value="default" />
+        </div>
+        <div>
+          <label for="adminToken">Admin token</label>
+          <input id="adminToken" type="password" placeholder="ADMIN_TOKEN" />
+        </div>
+        <div>
+          <label for="days">Ventana (días)</label>
+          <input id="days" type="number" min="1" max="365" value="30" />
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <button id="btnRefresh" type="button">Refrescar</button>
+        <a class="secondary" href="/admin.html" style="display:inline-block;text-decoration:none;padding:.55rem .9rem;border-radius:8px;background:#4b5563;color:#fff;">Ir a Admin</a>
+      </div>
+
+      <div id="status" class="muted"></div>
+
+      <section class="grid" aria-label="Resumen">
+        <div class="card"><h3>Conversaciones</h3><div class="num" id="k-conversations">—</div></div>
+        <div class="card"><h3>Mensajes usuario</h3><div class="num" id="k-user-msgs">—</div></div>
+        <div class="card"><h3>Mensajes bot</h3><div class="num" id="k-bot-msgs">—</div></div>
+        <div class="card"><h3>Leads</h3><div class="num" id="k-leads">—</div></div>
+      </section>
+
+      <section class="card section" aria-label="No entendidos">
+        <h3>No entendidos (aprox.)</h3>
+        <p class="muted" style="margin-top:0">
+          Contamos mensajes de usuario que siguen a una respuesta del bot con intent <span class="pill">None</span>, intent vacío, o confianza baja (&lt; 0.35).
+        </p>
+        <div class="num" id="k-unknowns">—</div>
+      </section>
+
+      <section class="section" aria-label="Top intents">
+        <h2 style="margin:0 0 .5rem">Intents más consultados</h2>
+        <table>
+          <thead>
+            <tr><th>Intent</th><th>Cantidad</th><th>Confianza promedio</th></tr>
+          </thead>
+          <tbody id="tbl-intents"></tbody>
+        </table>
+      </section>
+
+      <section class="section" aria-label="Muestras no entendidas">
+        <h2 style="margin:0 0 .5rem">Muestras (no entendidos)</h2>
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Conversación</th><th>Usuario</th><th>Contexto bot</th></tr>
+          </thead>
+          <tbody id="tbl-unknowns"></tbody>
+        </table>
+      </section>
+
+      <section class="section" aria-label="Conversaciones recientes">
+        <h2 style="margin:0 0 .5rem">Conversaciones recientes</h2>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Última actividad</th><th>Msgs (U/B)</th><th>Último intent</th><th>Último mensaje usuario</th></tr>
+          </thead>
+          <tbody id="tbl-convos"></tbody>
+        </table>
+      </section>
+
+      <section class="section" aria-label="Leads recientes">
+        <h2 style="margin:0 0 .5rem">Leads recientes</h2>
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>ID</th><th>Conv</th><th>Nombre</th><th>Email</th><th>Tel</th><th>Nota</th></tr>
+          </thead>
+          <tbody id="tbl-leads"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="/dashboard.js"></script>
+  </body>
+</html>
